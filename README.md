@@ -1,203 +1,203 @@
 <div align="center">
-  <img src="assets/images/logo.svg" alt="Netrai Logo" width="180"/>
-  <p><em>Empowering the visually impaired with real-time AI and caregiver assistance</em></p>
+  <img src="apps/mobile/assets/images/logo.svg" alt="Netrai Logo" width="160"/>
+  <h1>Netrai</h1>
+  <p><em>Empowering the visually impaired with real-time multimodal AI, web automation, and remote caregiver assistance.</em></p>
   <p>
-    <a href="https://github.com/0xSyam/Netrai/actions"><img src="https://img.shields.io/github/actions/workflow/status/0xSyam/Netrai/ci.yml?branch=main&label=CI&logo=github" alt="CI Status"></a>
+    <a href="https://github.com/0xSyam/Netrai/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/0xSyam/Netrai/ci.yml?branch=main&label=CI&logo=github" alt="CI Status"></a>
     <a href="https://github.com/0xSyam/Netrai/blob/main/LICENSE"><img src="https://img.shields.io/github/license/0xSyam/Netrai?color=blue" alt="License"></a>
+    <img src="https://img.shields.io/badge/Flutter-3.5%2B-02569B?logo=flutter" alt="Flutter">
+    <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python">
+    <img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white" alt="Node.js">
   </p>
 </div>
 
-## 📱 Overview
+---
 
-Netrai is a cross-platform mobile application designed to assist visually impaired users in daily life with the help of AI and caregiver support. It combines real-time location tracking, WebRTC video streaming, and large language models for intelligent assistance.
+## Overview
 
-Netrai serves two main user roles:
+**Netrai** is an assistive ecosystem built to help visually impaired users navigate daily life—both in the physical world and on the web—through real-time multimodal AI and remote caregiver support.
 
-- **Visually Impaired Users** – receive help via AI and real-time communication
-- **Caregivers (Supporters)** – monitor, navigate, and assist their loved ones remotely
+The monorepo unifies four core components:
+
+- **Mobile App (`apps/mobile`)** — Cross-platform Flutter application for visually impaired users and their caregivers.
+- **Browser Extension (`apps/extension`)** — Manifest V3 Chrome extension for AI-assisted web automation and LiveKit sessions.
+- **Vision AI Agent (`backend/agent`)** — Python LiveKit agent powered by Google Gemini Realtime API for real-time voice and camera understanding.
+- **Token Server (`backend/token-server`)** — Lightweight Express API that mints signed LiveKit access tokens and manages room state.
 
 ---
 
-## ✨ Key Features
+## Architecture
 
-- 🧭 **Role Selection:** Choose between "I Need Visual Assistance" or "I'm Supporting a Loved One"
-- 🔐 **Authentication:** Google Sign-In via Firebase Authentication
-- 🗺️ **Caregiver Dashboard:**
-  - Real-time location tracking of visually impaired users
-  - Navigation support using Google Maps Direction API
-  - Location sync via Firebase Realtime Database
-- 👁️‍🗨️ **Visually Impaired Dashboard:**
-  - Live video streaming using LiveKit (WebRTC)
-  - AI-powered voice and vision interaction using Gemini API
-  - Backend Python agent for AI processing
-    
-**Real-time Video & Audio**
-- 📱 Front and back camera support
-- 🎙️ Natural voice conversations
-- 🖥️ Live screen sharing
-- Background Support
-- 🔄 Continues running while using other apps
-- 💬 Voice conversations in background
-- 👀 Screen monitoring while multitasking
----
-
-## 🛠️ Tech Stack
-
-**Frontend**
-
-- Flutter (cross-platform app framework)
-- Firebase Authentication (user login)
-- Firebase Realtime Database (location updates)
-- Google Maps API & Direction API (navigation & maps)
-- LiveKit (WebRTC for video communication)
-- Gemini API (Google's LLM for voice & video analysis)
-  
-
-**Backend**
-
-- Python (custom agent for AI processing)
-- LiveKit Server SDK
-- Google Gemini API
-
-**Agent Architecture**
-The backend agent is built on the [MultimodalAgent](https://docs.livekit.io/agents/build/) class hooked up to the Gemini Live API.
-
-Video frames are sampled at 1 frame per second while the user speaks, and 0.3 frames per second otherwise. Images are sent as JPEG at 1024x1024 max size. For more information on video input, see the LiveKit Agents [vision docs](https://docs.livekit.io/agents/build/vision/#video).
-
----
-
-## 📂 Repository Structure
-
+```mermaid
+flowchart LR
+    Mobile["Flutter Mobile App<br/>(apps/mobile)"] -->|WebRTC Audio/Video| LiveKit["LiveKit Cloud"]
+    Ext["Chrome Extension<br/>(apps/extension)"] -->|POST /api/livekit/token| Token["Token Server<br/>(backend/token-server)"]
+    Ext -->|WebRTC| LiveKit
+    Token -->|Signs JWT| LiveKit
+    LiveKit -->|Multimodal Stream| Agent["Python Vision Agent<br/>(backend/agent)"]
+    Agent -->|Realtime Voice + Vision| Gemini["Google Gemini API"]
+    Mobile -->|Auth & Live Location| Firebase["Firebase Auth & Firestore"]
 ```
+
+---
+
+## Key Features
+
+### For Visually Impaired Users
+- **Real-Time Environmental Description** — Streams camera video and audio over LiveKit WebRTC to a Gemini-powered `VisionAssistant` that verbally describes surroundings, objects, obstacles, and text in Indonesian.
+- **Background & Multitasking Support** — Continues voice conversations and screen-sharing assistance via foreground services.
+- **Web Task Automation** — Chrome extension side-panel with AI web agent capabilities.
+
+### For Caregivers (Supporters)
+- **Live Location Tracking** — Real-time location updates synced via Firebase.
+- **Navigation Assistance** — Route guidance powered by Google Maps & Directions API.
+- **Role-Based Onboarding** — Dedicated flows for *"I Need Visual Assistance"* and *"I'm Supporting a Loved One"*.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Mobile Frontend** | Flutter, Dart, Provider, LiveKit Client, Google Maps Flutter, Firebase Auth & Cloud Firestore |
+| **Browser Extension** | Chrome Extension (Manifest V3), Side Panel API |
+| **AI Vision Agent** | Python, LiveKit Agents SDK, LiveKit Noise Cancellation, Google Gemini Realtime API |
+| **Token Server** | Node.js, Express 5, LiveKit Server SDK, Zod |
+| **CI/CD** | GitHub Actions (Flutter Analyze & Test, Ruff, Node syntax check) |
+
+---
+
+## Repository Structure
+
+```text
 Netrai/
-├── assets/               # Project assets and images
-├── android/              # Android-specific configuration
-├── ios/                  # iOS-specific configuration
-├── lib/                  # Flutter application code
-│   ├── screens/          # UI screens
-│   ├── services/         # Business logic and services
-│   ├── utils/            # Utility functions
-│   ├── widgets/          # Reusable UI components
-│   └── main.dart         # Application entry point
-├── web/                  # Web platform files
-├── macos/                # macOS-specific configuration
-├── test/                 # Test directory
-├── Backend/                # Backend code (Python AI agent)
-│   ├── main.py           # Backend entry point
-│   ├── handlers/         # Gemini & LiveKit logic
-│   ├── .env              # Env variables (not committed)
-│   └── requirements.txt  # Python dependencies
-├── firebase.json         # Firebase configuration
-├── pubspec.yaml          # Flutter dependencies
-└── README.md             # Project documentation
+├── apps/
+│   ├── mobile/                 # Flutter cross-platform app (Android, iOS, macOS, Web)
+│   │   ├── android/            # Android native configuration
+│   │   ├── assets/             # Icons and vector/raster images
+│   │   ├── ios/                # iOS native configuration
+│   │   ├── lib/                # Application source (screens, services, utils, widgets)
+│   │   ├── macos/              # macOS native configuration
+│   │   ├── test/               # Widget and unit tests
+│   │   ├── web/                # Web platform entry
+│   │   ├── .env.example        # Sample environment variables
+│   │   └── pubspec.yaml        # Flutter dependencies
+│   └── extension/              # Chrome Extension (MV3) build & assets
+│       ├── _locales/           # Extension localization
+│       ├── content/            # Content scripts
+│       ├── options/            # Options page
+│       ├── permission/         # Permission prompt page
+│       ├── side-panel/         # Side panel UI
+│       └── manifest.json       # Extension manifest
+├── backend/
+│   ├── agent/                  # Python LiveKit + Gemini Multimodal Vision Agent
+│   │   ├── .env.example        # Sample environment variables
+│   │   ├── main.py             # Agent entrypoint
+│   │   ├── requirements.txt    # Python dependencies
+│   │   └── ruff.toml           # Ruff linter/formatter config
+│   └── token-server/           # Node.js Express LiveKit Token Server
+│       ├── src/server.js       # Express API (/health, /api/livekit/token, /api/livekit/rooms)
+│       ├── .env.example        # Sample environment variables
+│       ├── package.json        # Node dependencies
+│       └── README.md           # Token server API docs
+├── .github/
+│   ├── assets/                 # Repository icons and screenshots
+│   └── workflows/ci.yml        # GitHub Actions CI workflow
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## 🚀 Getting Started
-
-### Frontend
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/0xSyam/Netrai.git
-   cd netrai
-   ```
-
-2. **Install dependencies:**
-
-   ```bash
-   flutter pub get
-   ```
-
-3. **Set up Firebase:**
-
-   - Enable Google Sign-In in Firebase Auth
-   - Configure `firebase.json` with your project settings
-   - Add `google-services.json` (Android) and `GoogleService-Info.plist` (iOS) to your project
-
-4. **Run the app:**
-   ```bash
-   flutter run
-   ```
-
-#### Map Permissions
-
-- Ensure location permissions are set in your `AndroidManifest.xml` and `Info.plist` for map and tracking features.
-
----
-
-## 🧠 Running the Backend
+## Getting Started
 
 ### Prerequisites
 
-- Python 3.8+
-- LiveKit Cloud project
-- Google Gemini API Key
+- **Flutter SDK** `>= 3.5.1`
+- **Python** `>= 3.9`
+- **Node.js** `>= 20`
+- A [LiveKit Cloud](https://livekit.io/) project (`LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`)
+- A [Google Gemini API Key](https://ai.google.dev/) (`GOOGLE_API_KEY`)
+- A Firebase project (for mobile authentication and location sync)
 
-### Setup
+### 1. Clone the Repository
 
-1. **Navigate to the Backend directory:**
+```bash
+git clone https://github.com/0xSyam/Netrai.git
+cd Netrai
+```
 
-   ```bash
-   cd Backend
-   ```
+### 2. Run the Python Vision Agent
 
-2. **Create a `.env` file and fill in:**
+```bash
+cd backend/agent
+cp .env.example .env
+# Fill in LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET, and GOOGLE_API_KEY
 
-   ```
-   LIVEKIT_URL=
-   LIVEKIT_API_KEY=
-   LIVEKIT_API_SECRET=
-   GOOGLE_API_KEY=
-   ```
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 
-3. **Set up a virtual environment and install dependencies:**
+python main.py dev
+```
 
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # or .venv\Scripts\activate on Windows
-   pip install -r requirements.txt
-   ```
+### 3. Run the LiveKit Token Server
 
-4. **Run the backend service:**
-   ```bash
-   python main.py dev
-   ```
+```bash
+cd backend/token-server
+cp .env.example .env
+# Fill in LIVEKIT_SERVER_URL, LIVEKIT_HOST, LIVEKIT_API_KEY, and LIVEKIT_API_SECRET
+
+npm install
+npm run dev
+```
+
+The server exposes `http://localhost:3001` with `GET /health`, `POST /api/livekit/token`, and `GET /api/livekit/rooms`. See [`backend/token-server/README.md`](backend/token-server/README.md) for request examples.
+
+### 4. Run the Flutter Mobile App
+
+```bash
+cd apps/mobile
+cp .env.example .env
+# Fill in LIVEKIT_SANDBOX_ID (for sandbox dev) or configure TokenService
+
+flutter pub get
+flutter run
+```
+
+> **Firebase Setup:** Enable Google Sign-In in Firebase Auth and add your `google-services.json` (`apps/mobile/android/app/`) and `GoogleService-Info.plist` (`apps/mobile/ios/Runner/`). These files are gitignored by default.
+
+### 5. Load the Chrome Extension
+
+1. Open `chrome://extensions/` in Chrome.
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select `apps/extension/`.
+4. Ensure the Token Server (`backend/token-server`) is running on `http://localhost:3001`.
 
 ---
 
-## 🤖 LiveKit-Gemini-AI Synergy
+## Contributing
 
-Netrai leverages LiveKit for real-time video streaming and Google Gemini for advanced AI-powered voice and vision assistance, enabling seamless collaboration between visually impaired users and their caregivers.
+Contributions are welcome!
 
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/your-feature`).
+3. Commit your changes (`git commit -m "Add your feature"`).
+4. Push to the branch (`git push origin feature/your-feature`).
+5. Open a Pull Request.
 
 ---
 
-## 📄 License
+## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - [Flutter](https://flutter.dev/)
-- [Firebase](https://firebase.google.com/)
-- [LiveKit](https://livekit.io/)
+- [LiveKit](https://livekit.io/) & [LiveKit Agents](https://docs.livekit.io/agents/)
 - [Google Gemini](https://ai.google.dev/)
-- All the amazing open-source libraries used in this project
-
----
+- [Firebase](https://firebase.google.com/)

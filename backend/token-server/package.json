@@ -1,0 +1,27 @@
+{
+  "name": "netrai-livekit-backend",
+  "version": "0.1.0",
+  "description": "Local token server for the Netrai browser extension + LiveKit",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "livekit",
+    "token-server",
+    "netrai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "livekit-server-sdk": "^2.14.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
