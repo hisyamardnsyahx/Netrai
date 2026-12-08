@@ -3,8 +3,8 @@
   <h1>Netrai</h1>
   <p><em>Empowering the visually impaired with real-time multimodal AI, web automation, and remote caregiver assistance.</em></p>
   <p>
-    <a href="https://github.com/0xSyam/Netrai/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/0xSyam/Netrai/ci.yml?branch=main&label=CI&logo=github" alt="CI Status"></a>
-    <a href="https://github.com/0xSyam/Netrai/blob/main/LICENSE"><img src="https://img.shields.io/github/license/0xSyam/Netrai?color=blue" alt="License"></a>
+    <a href="https://github.com/hisyamardnsyahx/Netrai/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hisyamardnsyahx/Netrai/ci.yml?branch=main&label=CI&logo=github" alt="CI Status"></a>
+    <a href="https://github.com/hisyamardnsyahx/Netrai/blob/main/LICENSE"><img src="https://img.shields.io/github/license/hisyamardnsyahx/Netrai?color=blue" alt="License"></a>
     <img src="https://img.shields.io/badge/Flutter-3.5%2B-02569B?logo=flutter" alt="Flutter">
     <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python">
     <img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white" alt="Node.js">
@@ -124,7 +124,7 @@ Netrai/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/0xSyam/Netrai.git
+git clone https://github.com/hisyamardnsyahx/Netrai.git
 cd Netrai
 ```
 
